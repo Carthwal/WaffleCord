@@ -12,7 +12,10 @@ internal static class Setup
         bool prepareOnly = Array.IndexOf(args, "--prepare") >= 0;
         try
         {
-            string edition = "Legacy";
+            string executable = Path.GetFileName(Assembly.GetExecutingAssembly().Location);
+            string edition = executable.StartsWith("WaffleCord-Phoenix-", StringComparison.OrdinalIgnoreCase)
+                ? "Phoenix"
+                : "Legacy";
             foreach (string arg in args)
             {
                 switch (arg)
@@ -25,7 +28,7 @@ internal static class Setup
             }
 
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            string root = Path.Combine(local, "WaffleCord", "Installs", "1.1.0");
+            string root = Path.Combine(local, "WaffleCord", "Installs", "1.2.0");
             Directory.CreateDirectory(root);
             using (var installLock = new FileStream(Path.Combine(root, "setup.lock"),
                    FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))

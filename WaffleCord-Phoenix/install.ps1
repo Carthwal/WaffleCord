@@ -1,3 +1,4 @@
+param([switch]$DownloadRuntime)
 $ErrorActionPreference='Stop'
 $version='2.0.101989'
 $source=Join-Path $env:LOCALAPPDATA "Discord\phoenix-$version"
@@ -16,6 +17,13 @@ foreach($location in @($dist,$dest)){
     }
 }
 if(!(Test-Path -LiteralPath $dest)){
+    $staging=Join-Path $dist ("stage-"+[guid]::NewGuid())
+    if($DownloadRuntime -or !(Test-Path -LiteralPath $source)){
+        & $node (Join-Path $PSScriptRoot 'fetch-runtime.cjs') $staging
+        if($LASTEXITCODE -ne 0){throw 'Phoenix runtime download failed'}
+        $source=$staging
+    }
+    if((Get-Item -LiteralPath $source).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Unexpected Phoenix source link'}
     if(Get-ChildItem -LiteralPath $source -Recurse -Attributes ReparsePoint){throw 'Unexpected link in Phoenix installation'}
     foreach($name in $files.Keys){
         $inputFile=Join-Path $source $name
@@ -23,8 +31,7 @@ if(!(Test-Path -LiteralPath $dest)){
         $signature=Get-AuthenticodeSignature -LiteralPath $inputFile
         if($signature.Status -ne 'Valid' -or $signature.SignerCertificate.GetNameInfo('SimpleName',$false) -ne 'Discord Inc.'){throw "Unexpected publisher for $name"}
     }
-    $staging=Join-Path $dist ("stage-"+[guid]::NewGuid())
-    Copy-Item -LiteralPath $source -Destination $staging -Recurse
+    if($source -ne $staging){Copy-Item -LiteralPath $source -Destination $staging -Recurse}
     foreach($name in $files.Keys){
         if((Get-FileHash -LiteralPath (Join-Path $staging $name)).Hash -ne $files[$name]){throw "Copy verification failed for $name"}
     }

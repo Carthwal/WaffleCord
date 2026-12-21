@@ -2,7 +2,7 @@
 
 Open **Choose WaffleCord** in the parent folder to select Phoenix or Legacy. **WaffleCord Phoenix** opens the native Rust client directly. The existing **WaffleCord** shortcut continues to open Legacy.
 
-Use the shortcut so Phoenix gets its own profile under `%APPDATA%\WaffleCord\Phoenix`. Sign in with a Phoenix-eligible account. The client window is still titled Discord. Discord manages access and account settings. WaffleCord does not copy your sign-in or change eligibility.
+Use the shortcut so Phoenix gets its own profile under `%APPDATA%\WaffleCord\Phoenix`. Sign in through the Discord window. The client window is still titled Discord. Discord manages sign-in and account settings.
 
 ## Audio
 
@@ -25,7 +25,7 @@ Open **Check Phoenix Audio.cmd** in the parent directory after joining a call. I
 
 ## Build and checks
 
-From this directory in Windows PowerShell with Node.js, .NET Framework 4.x and the matching official Phoenix installation available, run `.\install.ps1`. It checks Discord's publisher and file hashes on initial copy, builds the local stereo DLL, runs the startup check, compiles the chooser and creates both shortcuts. Repeating the command verifies an existing build. The launcher checks the host, helper and modified media engine before starting Phoenix. The Legacy update command does not update this pinned Phoenix build. A later version needs its own review and tests.
+From this directory in Windows PowerShell with Node.js and .NET Framework 4.x available, run `.\install.ps1`. The installer can use the matching local Phoenix runtime. To download it from Discord, install dependencies in WaffleCord-Native first and run `.\install.ps1 -DownloadRuntime`. It checks Discord's publisher and file hashes on initial copy, builds the local stereo DLL, runs the startup check, compiles the chooser and creates both shortcuts. Repeating the command verifies an existing build. The launcher checks the host, helper and modified media engine before starting Phoenix. The Legacy update command does not update this pinned Phoenix build. A later version needs its own review and tests.
 
 Run `node start.cjs --check` for a separate startup self-test. For the offline regression test with Python 3.13, the original Phoenix version must still be installed. Test dependencies are local to this folder.
 

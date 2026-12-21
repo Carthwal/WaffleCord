@@ -4,16 +4,20 @@ WaffleCord provides stereo voice for Discord's Windows desktop client. Phoenix s
 
 ## Run on Windows
 
-Download and double-click **WaffleCord-1.1.0-x64.exe** from the [release page](https://github.com/Carthwal/WaffleCord/releases/tag/v1.1.0). It opens Legacy with Vencord. On the first run it unpacks the bundled portable Node.js and pnpm, fetches Legacy dependencies and the official Discord runtime, and prepares the client. Later launches open the prepared client directly.
+Download an EXE from the [release page](https://github.com/Carthwal/WaffleCord/releases/tag/v1.2.0) and double-click it.
 
-Run the same executable with `--phoenix` to open Phoenix. It uses Discord Phoenix 2.0.101989 already installed on your Windows account. Phoenix is based on that native runtime, and [Vencord's maintainers closed Phoenix support as unplanned](https://github.com/Vendicated/Vencord/issues/4890).
+- **WaffleCord-Legacy-1.2.0-x64.exe** opens Legacy with Vencord.
+- **WaffleCord-Phoenix-1.2.0-x64.exe** opens Phoenix with stereo voice. Vencord's maintainers [closed Phoenix support as unplanned](https://github.com/Vendicated/Vencord/issues/4890).
+
+Both EXEs bundle portable Node.js and pnpm. First launch retrieves dependencies and the official Discord runtime, then opens WaffleCord. Phoenix downloads the pinned 2.0.101989 runtime directly from Discord. Later launches open the prepared edition directly.
 
 ## Manual Phoenix setup
 
-1. Install Node.js and have Discord Phoenix 2.0.101989 installed under your Windows account. Phoenix setup uses that exact installed version.
+1. Install Node.js and pnpm. If Discord Phoenix 2.0.101989 is already installed, manual setup can use that copy.
 2. From the extracted release folder, run the following in PowerShell.
 
    ```powershell
+   pnpm --dir WaffleCord-Native install --frozen-lockfile
    .\WaffleCord-Phoenix\install.ps1
    ```
 
@@ -32,7 +36,7 @@ Run the same executable with `--phoenix` to open Phoenix. It uses Discord Phoeni
 
 3. Open **WaffleCord.lnk** from the release folder. Use Ctrl+Shift+F9 to open the transmit panel.
 
-The ZIP includes both manual setup paths. Phoenix builds from your installed Discord runtime. Legacy obtains its Windows runtime from Discord's stable release feed. Each edition creates its own profile locally.
+The ZIP includes both manual setup paths. Phoenix downloads its pinned runtime if the matching Discord build is absent. Legacy obtains its Windows runtime from Discord's stable release feed. Each edition creates its own profile locally.
 
 See the [Phoenix guide](WaffleCord-Phoenix/README.md) and [Legacy guide](WaffleCord-Native/README.md) for compatibility and testing details.
 

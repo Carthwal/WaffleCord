@@ -29,18 +29,21 @@ $env:Path = "$nodeDir;$env:Path"
 & $node --version
 if ($LASTEXITCODE) { throw 'Private Node.js startup failed' }
 
-if ($Edition -eq 'Legacy') {
+$native = Join-Path $appRoot 'WaffleCord-Native'
+if (!(Test-Path -LiteralPath (Join-Path $native 'node_modules\tar-stream\package.json')) -or $Edition -eq 'Legacy') {
     $pnpm = Join-Path $PSScriptRoot 'tools\pnpm\pnpm.exe'
-    Push-Location (Join-Path $appRoot 'WaffleCord-Native')
+    Push-Location $native
     try {
         & $pnpm install --frozen-lockfile
         if ($LASTEXITCODE) { throw 'Legacy dependency installation failed' }
-        & $node update.cjs --install
-        if ($LASTEXITCODE) { throw 'Legacy desktop setup failed' }
+        if ($Edition -eq 'Legacy') {
+            & $node update.cjs --install
+            if ($LASTEXITCODE) { throw 'Legacy desktop setup failed' }
+        }
     } finally { Pop-Location }
 }
 if ($Edition -eq 'Phoenix') {
-    & (Join-Path $appRoot 'WaffleCord-Phoenix\install.ps1')
+    & (Join-Path $appRoot 'WaffleCord-Phoenix\install.ps1') -DownloadRuntime
 }
 $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'WaffleCord'
 New-Item -ItemType Directory -Force -Path $menu | Out-Null
