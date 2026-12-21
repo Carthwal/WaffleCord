@@ -28,7 +28,7 @@ internal static class Setup
             }
 
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            string root = Path.Combine(local, "WaffleCord", "Installs", "1.2.0");
+            string root = Path.Combine(local, "WaffleCord", "Installs", "1.2.1");
             Directory.CreateDirectory(root);
             using (var installLock = new FileStream(Path.Combine(root, "setup.lock"),
                    FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
