@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <title>WaffleCord • Transmit</title>
+    <link rel="stylesheet" href="panel.css" />
+    <script defer src="panel.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="logo.svg" width="42" alt="" />
+      <h1>WaffleCord</h1>
+      <small id="badge">Offline</small>
+    </header>
+    <main>
+      <section>
+        <div class="row">
+          <h2>Outgoing voice</h2>
+          <span id="mode">Waiting for voice</span>
+        </div>
+        <div class="reading"><b id="rate">—</b> kb/s</div>
+        <canvas width="704" height="122" aria-label="Last 30 voice bitrate samples"></canvas>
+        <div class="row metrics">
+          <span>Packets <strong id="packets">—</strong></span
+          ><span>Encoder <strong id="channels">—</strong></span>
+        </div>
+        <div class="row metrics">
+          <span>Engine target <strong id="actual">—</strong></span
+          ><strong id="codec">—</strong>
+        </div>
+      </section>
+      <div class="row">
+        <h2>Voice encoder</h2>
+        <button id="reset">Clear overrides</button>
+      </div>
+      <div id="layout" class="row" role="group" aria-label="Requested channels">
+        <button>Auto</button><button>Mono</button><button>Stereo</button>
+      </div>
+      <div class="row">
+        <label for="target">Requested bitrate</label
+        ><select id="target">
+          <option value="0">Automatic</option>
+        </select>
+      </div>
+      <p id="detail" role="status"></p>
+    </main>
+    <div class="row updates">
+      <span id="release" role="status">Discord desktop</span>
+      <button id="update" type="button">Check for updates</button>
+    </div>
+    <footer>
+      <label><input type="checkbox" id="top" /> Always on top</label
+      ><span>Reopen <kbd>Ctrl Shift F9</kbd></span>
+    </footer>
+  </body>
+</html>

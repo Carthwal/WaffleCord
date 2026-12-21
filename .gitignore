@@ -1,0 +1,10 @@
+/WaffleCord-Native/dist/
+/WaffleCord-Native/node_modules/
+/WaffleCord-Native/upstream/
+/WaffleCord-Native/work/
+/WaffleCord-Phoenix/dist/
+/WaffleCord-Phoenix/work/
+/WaffleCord-Phoenix/WaffleCord.exe
+/WaffleCord-Phoenix/node.path
+/*.lnk
+__pycache__/

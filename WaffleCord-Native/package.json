@@ -1,0 +1,23 @@
+{
+  "name": "wafflecord",
+  "version": "1.0.0",
+  "description": "Windows desktop voice client",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test.cjs",
+    "check": "node check.cjs",
+    "updates": "node update.cjs",
+    "update:desktop": "node update.cjs --install"
+  },
+  "keywords": [],
+  "author": "",
+  "devDependencies": {
+    "@electron/asar": "^4.3.4",
+    "@resvg/resvg-js": "^2.6.2",
+    "oxfmt": "^0.83.0"
+  },
+  "private": true,
+  "dependencies": {
+    "tar-stream": "^3.3.0"
+  }
+}
