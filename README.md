@@ -4,12 +4,12 @@ WaffleCord provides stereo voice for Discord's Windows desktop client. Phoenix s
 
 ## Run on Windows
 
-Download an EXE from the [release page](https://github.com/Carthwal/WaffleCord/releases/tag/v1.2.1) and double-click it.
+Download the EXE for your edition and double-click it.
 
-- **WaffleCord-Legacy-1.2.1-x64.exe** opens Legacy with Vencord.
-- **WaffleCord-Phoenix-1.2.1-x64.exe** opens Phoenix with stereo voice. Vencord's maintainers [closed Phoenix support as unplanned](https://github.com/Vendicated/Vencord/issues/4890).
+- **Phoenix** bundles the Discord Phoenix 2.0.101989 runtime, portable Node.js and its unpacking dependencies. First launch extracts the bundled files locally. Signing in and using Discord services still require an internet connection. [Download Phoenix for Windows x64](https://github.com/Carthwal/WaffleCord/releases/download/v1.3.0/WaffleCord-Phoenix-1.3.0-x64.exe)
+- **Legacy** opens with Vencord. First launch retrieves the official Discord runtime and dependencies. [Download Legacy for Windows x64](https://github.com/Carthwal/WaffleCord/releases/download/v1.2.1/WaffleCord-Legacy-1.2.1-x64.exe)
 
-Both EXEs bundle portable Node.js and pnpm. First launch retrieves dependencies and the official Discord runtime, then opens WaffleCord. Phoenix downloads the pinned 2.0.101989 runtime directly from Discord. Later launches open the prepared edition directly.
+Later launches open the prepared edition directly. Vencord's maintainers [closed Phoenix support as unplanned](https://github.com/Vendicated/Vencord/issues/4890).
 
 ## Manual Phoenix setup
 

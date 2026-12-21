@@ -12,10 +12,14 @@ internal static class Setup
         bool prepareOnly = Array.IndexOf(args, "--prepare") >= 0;
         try
         {
+#if PHOENIX_OFFLINE
+            string edition = "Phoenix";
+#else
             string executable = Path.GetFileName(Assembly.GetExecutingAssembly().Location);
             string edition = executable.StartsWith("WaffleCord-Phoenix-", StringComparison.OrdinalIgnoreCase)
                 ? "Phoenix"
                 : "Legacy";
+#endif
             foreach (string arg in args)
             {
                 switch (arg)
@@ -28,7 +32,10 @@ internal static class Setup
             }
 
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            string root = Path.Combine(local, "WaffleCord", "Installs", "1.2.1");
+#if PHOENIX_OFFLINE
+            if (edition != "Phoenix") throw new ArgumentException("This executable contains Phoenix.");
+#endif
+            string root = Path.Combine(local, "WaffleCord", "Installs", "1.3.0");
             Directory.CreateDirectory(root);
             using (var installLock = new FileStream(Path.Combine(root, "setup.lock"),
                    FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))

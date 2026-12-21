@@ -1,4 +1,4 @@
-param([switch]$DownloadRuntime)
+param([switch]$DownloadRuntime,[string]$BundledRuntime)
 $ErrorActionPreference='Stop'
 $version='2.0.101989'
 $source=Join-Path $env:LOCALAPPDATA "Discord\phoenix-$version"
@@ -18,7 +18,11 @@ foreach($location in @($dist,$dest)){
 }
 if(!(Test-Path -LiteralPath $dest)){
     $staging=Join-Path $dist ("stage-"+[guid]::NewGuid())
-    if($DownloadRuntime -or !(Test-Path -LiteralPath $source)){
+    if($BundledRuntime){
+        & $node (Join-Path $PSScriptRoot 'fetch-runtime.cjs') $staging $BundledRuntime
+        if($LASTEXITCODE -ne 0){throw 'Bundled Phoenix runtime extraction failed'}
+        $source=$staging
+    } elseif($DownloadRuntime -or !(Test-Path -LiteralPath $source)){
         & $node (Join-Path $PSScriptRoot 'fetch-runtime.cjs') $staging
         if($LASTEXITCODE -ne 0){throw 'Phoenix runtime download failed'}
         $source=$staging
@@ -28,8 +32,11 @@ if(!(Test-Path -LiteralPath $dest)){
     foreach($name in $files.Keys){
         $inputFile=Join-Path $source $name
         if((Get-FileHash -LiteralPath $inputFile).Hash -ne $files[$name]){throw "Unexpected version of $name"}
-        $signature=Get-AuthenticodeSignature -LiteralPath $inputFile
-        if($signature.Status -ne 'Valid' -or $signature.SignerCertificate.GetNameInfo('SimpleName',$false) -ne 'Discord Inc.'){throw "Unexpected publisher for $name"}
+        # The offline release already pins the complete signed archive and verifies its files.
+        if(!$BundledRuntime){
+            $signature=Get-AuthenticodeSignature -LiteralPath $inputFile
+            if($signature.Status -ne 'Valid' -or $signature.SignerCertificate.GetNameInfo('SimpleName',$false) -ne 'Discord Inc.'){throw "Unexpected publisher for $name"}
+        }
     }
     if($source -ne $staging){Copy-Item -LiteralPath $source -Destination $staging -Recurse}
     foreach($name in $files.Keys){

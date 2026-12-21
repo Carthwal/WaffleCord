@@ -11,7 +11,15 @@ const runtime = {
   hash: "4872f0c8317f39320c6374387dd04417b77ea5ba38b9755d575bc2268393d9cb",
 };
 
-function verifiedPackage() {
+function verifiedPackage(bundled) {
+  if (bundled) {
+    if (fs.statSync(bundled).size !== runtime.size)
+      throw Error("Bundled Phoenix package length mismatch");
+    const bytes = fs.readFileSync(bundled);
+    if (createHash("sha256").update(bytes).digest("hex") !== runtime.hash)
+      throw Error("Bundled Phoenix package SHA-256 mismatch");
+    return bytes;
+  }
   const directory = path.join(__dirname, "..", "WaffleCord-Native", "work", "packages");
   const cache = path.join(directory, runtime.hash);
   if (fs.existsSync(cache) && fs.statSync(cache).size === runtime.size) {
@@ -56,10 +64,13 @@ function verifiedPackage() {
 
 async function main() {
   const dest = process.argv[2];
-  if (!dest || process.argv.length !== 3) throw Error("Expected a new staging directory");
+  const bundled = process.argv[3];
+  if (!dest || process.argv.length > 4)
+    throw Error("Expected a new staging directory and optional bundled package");
+  const bytes = verifiedPackage(bundled);
   fs.mkdirSync(dest);
-  console.log("Fetching verified Discord Phoenix 2.0.101989 runtime");
-  await unpack(verifiedPackage(), dest);
+  console.log("Extracting verified Discord Phoenix 2.0.101989 runtime");
+  await unpack(bytes, dest);
 }
 
 main().catch((error) => {

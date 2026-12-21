@@ -8,12 +8,6 @@ $nodeFolder = "node-v$nodeVersion-win-x64"
 $nodeDir = Join-Path $runtime $nodeFolder
 $node = Join-Path $nodeDir 'node.exe'
 
-if ($Edition -eq 'Phoenix') {
-    $phoenix = Join-Path $env:LOCALAPPDATA 'Discord\phoenix-2.0.101989\Discord.exe'
-    if (!(Test-Path -LiteralPath $phoenix)) {
-        throw 'Phoenix requires Discord Phoenix 2.0.101989 installed for this Windows account. Choose Legacy to install independently.'
-    }
-}
 New-Item -ItemType Directory -Force -Path $runtime | Out-Null
 if (!(Test-Path -LiteralPath $node)) {
     Write-Host "Unpacking portable Node.js $nodeVersion"
@@ -30,20 +24,19 @@ $env:Path = "$nodeDir;$env:Path"
 if ($LASTEXITCODE) { throw 'Private Node.js startup failed' }
 
 $native = Join-Path $appRoot 'WaffleCord-Native'
-if (!(Test-Path -LiteralPath (Join-Path $native 'node_modules\tar-stream\package.json')) -or $Edition -eq 'Legacy') {
+$bundle = Join-Path $PSScriptRoot 'tools\phoenix-2.0.101989.full.distro'
+if ($Edition -eq 'Phoenix') {
+    if (!(Test-Path -LiteralPath $bundle)) { throw 'Bundled Phoenix runtime is missing' }
+    & (Join-Path $appRoot 'WaffleCord-Phoenix\install.ps1') -BundledRuntime $bundle
+} else {
     $pnpm = Join-Path $PSScriptRoot 'tools\pnpm\pnpm.exe'
     Push-Location $native
     try {
         & $pnpm install --frozen-lockfile
         if ($LASTEXITCODE) { throw 'Legacy dependency installation failed' }
-        if ($Edition -eq 'Legacy') {
-            & $node update.cjs --install
-            if ($LASTEXITCODE) { throw 'Legacy desktop setup failed' }
-        }
+        & $node update.cjs --install
+        if ($LASTEXITCODE) { throw 'Legacy desktop setup failed' }
     } finally { Pop-Location }
-}
-if ($Edition -eq 'Phoenix') {
-    & (Join-Path $appRoot 'WaffleCord-Phoenix\install.ps1') -DownloadRuntime
 }
 $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'WaffleCord'
 New-Item -ItemType Directory -Force -Path $menu | Out-Null
