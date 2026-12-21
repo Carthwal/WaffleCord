@@ -11,7 +11,7 @@ const assets = [
 ];
 const verified = (bytes, hash) => createHash("sha256").update(bytes).digest("hex") === hash;
 
-export async function stageVencord(directory) {
+export async function stageVencord(directory, manualUpdates = false) {
   const cache = join("work", "vencord", version);
   await mkdir(cache, { recursive: true });
   await mkdir(directory, { recursive: true });
@@ -60,6 +60,19 @@ const smoke = process.argv.includes("--waffle-check");
 const root = smoke ? process.env.WAFFLE_CHECK_ROOT : path.join(electron.app.getPath("appData"), "WaffleCord");
 process.env.VENCORD_USER_DATA_DIR = path.join(root, "Vencord");
 process.env.DISABLE_UPDATER_AUTO_PATCHING = "1";
+${
+  manualUpdates
+    ? `const fs = require("node:fs");
+const settingsDirectory = path.join(process.env.VENCORD_USER_DATA_DIR, "settings");
+fs.mkdirSync(settingsDirectory, { recursive: true });
+try {
+  fs.writeFileSync(path.join(settingsDirectory, "settings.json"),
+    '{"autoUpdate":false,"autoUpdateNotification":false}', { flag: "wx" });
+} catch (error) {
+  if (error.code !== "EEXIST") throw error;
+}`
+    : ""
+}
 // Capture Electron's constructor so Vencord only wraps Discord's windows.
 globalThis[Symbol.for("wafflecord.panelWindow")] = electron.BrowserWindow;
 require("./patcher.js");

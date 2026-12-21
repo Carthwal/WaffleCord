@@ -7,9 +7,11 @@ WaffleCord provides stereo voice for Discord's Windows desktop client. Phoenix s
 Download the EXE for your edition and double-click it.
 
 - **Phoenix** bundles the Discord Phoenix 2.0.101989 runtime, portable Node.js and its unpacking dependencies. First launch extracts the bundled files locally. Signing in and using Discord services still require an internet connection. [Download Phoenix for Windows x64](https://github.com/Carthwal/WaffleCord/releases/download/v1.3.0/WaffleCord-Phoenix-1.3.0-x64.exe)
-- **Legacy** opens with Vencord. First launch retrieves the official Discord runtime and dependencies. [Download Legacy for Windows x64](https://github.com/Carthwal/WaffleCord/releases/download/v1.2.1/WaffleCord-Legacy-1.2.1-x64.exe)
+- **Legacy** bundles the Windows runtime, Vencord, and portable Node.js. First launch extracts the files locally. [Download Legacy for Windows x64](https://github.com/Carthwal/WaffleCord/releases/download/v1.3.1/WaffleCord-Legacy-1.3.1-x64.exe)
 
-Later launches open the prepared edition directly. Vencord's maintainers [closed Phoenix support as unplanned](https://github.com/Vendicated/Vencord/issues/4890).
+Later launches open the prepared edition directly. Discord features require internet access. Vencord's maintainers [closed Phoenix support as unplanned](https://github.com/Vendicated/Vencord/issues/4890).
+
+The bundled Legacy release includes [Vencord DevBuild 6955774 source](https://github.com/Vendicated/Vencord/tree/6955774) under the [GNU General Public License](https://github.com/Vendicated/Vencord/blob/6955774/LICENSE).
 
 ## Manual Phoenix setup
 
@@ -45,4 +47,5 @@ See the [Phoenix guide](WaffleCord-Phoenix/README.md) and [Legacy guide](WaffleC
 Look up existing reports by SHA-256. A report is available when VirusTotal has already analyzed that exact file.
 
 - [v1.0.0 Windows release launcher](https://www.virustotal.com/gui/file/cded1f822f5bed0750d1acc19e9b3aae0006ae380665a8759e2d7eb7cf95633a/detection)
+- [Legacy v1.3.1 Windows EXE](https://www.virustotal.com/gui/file/3e3573c168755259a549df5ba22deddfd02b68b2bfbf03fae267b0581b2be3b2/detection)
 - [Legacy voice module](https://www.virustotal.com/gui/file/e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3/detection)

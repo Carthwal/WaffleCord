@@ -14,6 +14,8 @@ internal static class Setup
         {
 #if PHOENIX_OFFLINE
             string edition = "Phoenix";
+#elif LEGACY_OFFLINE
+            string edition = "Legacy";
 #else
             string executable = Path.GetFileName(Assembly.GetExecutingAssembly().Location);
             string edition = executable.StartsWith("WaffleCord-Phoenix-", StringComparison.OrdinalIgnoreCase)
@@ -34,8 +36,10 @@ internal static class Setup
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 #if PHOENIX_OFFLINE
             if (edition != "Phoenix") throw new ArgumentException("This executable contains Phoenix.");
+#elif LEGACY_OFFLINE
+            if (edition != "Legacy") throw new ArgumentException("This executable contains Legacy.");
 #endif
-            string root = Path.Combine(local, "WaffleCord", "Installs", "1.3.0");
+            string root = Path.Combine(local, "WaffleCord", "1.3.1");
             Directory.CreateDirectory(root);
             using (var installLock = new FileStream(Path.Combine(root, "setup.lock"),
                    FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
@@ -44,10 +48,10 @@ internal static class Setup
                 using (Stream resource = Assembly.GetExecutingAssembly().GetManifestResourceStream("release.zip"))
                 using (var hash = SHA256.Create())
                     fingerprint = BitConverter.ToString(hash.ComputeHash(resource)).Replace("-", "").ToLowerInvariant();
-                string payload = Path.Combine(root, "app-" + fingerprint.Substring(0, 16));
+                string payload = Path.Combine(root, fingerprint.Substring(0, 12));
                 if (!Directory.Exists(payload))
                 {
-                    string pending = Path.Combine(root, Guid.NewGuid().ToString("N"));
+                    string pending = Path.Combine(root, "t-" + Guid.NewGuid().ToString("N").Substring(0, 10));
                     Directory.CreateDirectory(pending);
                     using (Stream resource = Assembly.GetExecutingAssembly().GetManifestResourceStream("release.zip"))
                     using (var archive = new ZipArchive(resource, ZipArchiveMode.Read))

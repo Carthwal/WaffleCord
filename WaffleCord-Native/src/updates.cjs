@@ -41,6 +41,7 @@ module.exports = function setupUpdates(getPanel, checking) {
       [path.join(tools.project, "update.cjs"), ...(install ? ["--install"] : [])],
       {
         cwd: tools.project,
+        env: tools.manualUpdates ? { ...process.env, WAFFLE_MANUAL_UPDATES: "1" } : process.env,
         windowsHide: true,
         stdio: ["ignore", "ignore", "ignore", "ipc"],
       },
@@ -66,6 +67,8 @@ module.exports = function setupUpdates(getPanel, checking) {
     if (action === "check") check();
     if (!checking && action === "install" && state.kind === "available") check(true);
   });
-  setTimeout(() => check(), checking ? 1000 : 6000);
-  setInterval(() => check(), 6 * 60 * 60 * 1000);
+  if (!tools.manualUpdates) {
+    setTimeout(() => check(), checking ? 1000 : 6000);
+    setInterval(() => check(), 6 * 60 * 60 * 1000);
+  }
 };

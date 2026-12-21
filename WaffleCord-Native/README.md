@@ -13,7 +13,7 @@ Legacy loads [Vencord DevBuild 6955774](https://github.com/Vendicated/Vencord/tr
 
 ## Discord updates
 
-The transmit panel checks Discord's Windows x64 stable release feed on startup and every six hours. **Check for updates** runs the same check immediately. When a host or module changes, choose **Install update**. The updater downloads full packages, verifies each package and file against Discord's checksums and checks the Windows host publisher. Reserve 2 GB of free space for staging.
+Use **Check for updates** in the transmit panel. The offline release checks on demand. Development builds also check on startup and every six hours. When a host or module changes, choose **Install update**. The updater downloads full packages, verifies each package and file against Discord's checksums and checks the Windows host publisher. Reserve 2 GB of free space for staging.
 
 The updater builds a separate desktop with the two supplied voice files and tests the native bridge, a muted loopback connection, mono and stereo switching, and the presence of screen-share controls. A test window can appear briefly. It uses an isolated profile. If the checks pass, quit WaffleCord completely from its tray menu and reopen **WaffleCord.lnk**. The updater leaves the running client alone. Your usual profile and settings remain in place.
 

@@ -29,14 +29,8 @@ if ($Edition -eq 'Phoenix') {
     if (!(Test-Path -LiteralPath $bundle)) { throw 'Bundled Phoenix runtime is missing' }
     & (Join-Path $appRoot 'WaffleCord-Phoenix\install.ps1') -BundledRuntime $bundle
 } else {
-    $pnpm = Join-Path $PSScriptRoot 'tools\pnpm\pnpm.exe'
-    Push-Location $native
-    try {
-        & $pnpm install --frozen-lockfile
-        if ($LASTEXITCODE) { throw 'Legacy dependency installation failed' }
-        & $node update.cjs --install
-        if ($LASTEXITCODE) { throw 'Legacy desktop setup failed' }
-    } finally { Pop-Location }
+    & $node (Join-Path $native 'update.cjs') --activate-bundled
+    if ($LASTEXITCODE) { throw 'Bundled Legacy activation failed' }
 }
 $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'WaffleCord'
 New-Item -ItemType Directory -Force -Path $menu | Out-Null

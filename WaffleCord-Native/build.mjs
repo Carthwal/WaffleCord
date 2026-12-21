@@ -92,9 +92,10 @@ write(
   join(res, "build_info.json"),
   JSON.stringify({ ...info, disableUpdater: true, standaloneModules: true, vencord }),
 );
+const manualUpdates = process.env.WAFFLE_MANUAL_UPDATES === "1";
 write(
   join(res, "waffle-tools.json"),
-  JSON.stringify({ node: process.execPath, project: process.cwd() }),
+  JSON.stringify({ node: process.execPath, project: process.cwd(), manualUpdates }),
 );
 copy(join(host, "resources/bootstrap"), join(res, "bootstrap"), { recursive: true });
 extractAll(join(host, "resources/app.asar"), stage);
@@ -125,7 +126,7 @@ write(
 );
 write(join(stage, "Settings.js"), extractFile(legacy, "common/Settings.js"));
 const loader = join(job, "vencord-loader");
-await stageVencord(loader);
+await stageVencord(loader, manualUpdates);
 await createPackage(stage, join(res, "_app.asar"));
 await createPackage(loader, join(res, "app.asar"));
 const png = Buffer.from(

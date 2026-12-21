@@ -99,6 +99,25 @@ async function install(rel) {
 }
 async function main() {
   const args = process.argv.slice(2);
+  if (args.length === 1 && args[0] === "--activate-bundled") {
+    const record = JSON.parse(fs.readFileSync(state, "utf8"));
+    const { name } = record;
+    if (!/^wc-\d+\.\d+\.\d+-[a-f0-9]{12}$/.test(name)) throw Error("Invalid bundled Legacy build");
+    const runtime = path.resolve("dist", name);
+    const resources = path.join(runtime, "resources");
+    for (const file of [
+      path.join(runtime, "WaffleCord.exe"),
+      path.join(resources, "app.asar"),
+      path.join(resources, "_app.asar"),
+    ])
+      if (!fs.statSync(file).isFile()) throw Error("Missing bundled Legacy file " + file);
+    fs.writeFileSync(
+      path.join(resources, "waffle-tools.json"),
+      JSON.stringify({ node: process.execPath, project: __dirname, manualUpdates: true }),
+    );
+    activate(name, record);
+    return;
+  }
   const installing = args.includes("--install");
   const rel = await latest();
   const developmentBuild = "dist/WaffleCord/resources/build_info.json";
