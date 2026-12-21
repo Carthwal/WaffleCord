@@ -18,6 +18,8 @@ let lastStatus;
 let loaded = false;
 const observe = require("./encoder.cjs")(path.join(root, "discord/logs/discord-webrtc_0"));
 const report = { run: process.env.WAFFLE_TEST_ID };
+const originalWindow = globalThis[Symbol.for("wafflecord.panelWindow")];
+if (checking) report.vencord = Boolean(originalWindow && originalWindow !== BrowserWindow);
 function finish(code) {
   fs.writeFileSync(path.join(root, "result.json"), JSON.stringify(report, null, 2));
   app.exit(code);
@@ -48,7 +50,8 @@ function openPanel() {
     },
   };
   bounds.loadWindowConfig(options);
-  panel = new BrowserWindow(options);
+  const PanelWindow = globalThis[Symbol.for("wafflecord.panelWindow")] || BrowserWindow;
+  panel = new PanelWindow(options);
   panel.setMenu(null);
   panel.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   panel.webContents.on("will-navigate", (e) => e.preventDefault());

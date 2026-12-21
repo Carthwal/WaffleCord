@@ -60,6 +60,7 @@ async function install(rel) {
   fs.mkdirSync(job);
   const runtime = path.join(job, "runtime");
   const { packages, ...record } = rel;
+  record.vencord = (await import("./vencord.mjs")).version;
   const reserve = fs.statfsSync(job);
   if (reserve.bavail * reserve.bsize < 2 * 1024 ** 3)
     throw Error("Free 2 GB to stage the desktop update.");
@@ -105,7 +106,11 @@ async function main() {
   const current = fs.existsSync(currentPath)
     ? JSON.parse(fs.readFileSync(currentPath, "utf8"))
     : null;
-  const available = current === null || newer(rel, current);
+  const { version: vencord } = await import("./vencord.mjs");
+  const available =
+    current === null ||
+    newer(rel, current) ||
+    (rel.version === current.version && current.vencord !== vencord);
   if (!available) {
     notify("current", "Discord " + current.version + " is current");
     return;

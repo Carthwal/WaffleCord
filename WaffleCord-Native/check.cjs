@@ -24,6 +24,7 @@ cp.once("exit", (code) => {
   const assert = require("node:assert/strict");
   assert.equal(report.run, run);
   assert.equal(report.error, undefined);
+  assert.equal(report.vencord, true);
   assert.ok(report.panel && report.desktop && report.bridge && report.voice);
   assert.ok(report.local?.stream && report.local.functions.length === 5);
   assert.equal(report.mono, 1);

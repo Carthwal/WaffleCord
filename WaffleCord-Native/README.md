@@ -7,6 +7,10 @@
 5. Watch **Outgoing voice** for the actual audio byte rate. It needs two consecutive samples. While muted, a zero reading is normal. The 30-sample graph scales to the larger of the request and recent measurements. It excludes video and does not measure what listeners receive.
 6. Use the desktop client's usual Share Your Screen control for Go Live. WaffleCord leaves own-stream creation on the original factory in the supplied wrapper.
 
+## Vencord
+
+Legacy loads [Vencord DevBuild 6955774](https://github.com/Vendicated/Vencord/tree/6955774) from the official release assets. The build verifies those files and loads them alongside WaffleCord's desktop entry point. Vencord settings are stored in the Legacy profile. Open Discord Settings to access Vencord. Start Legacy with `--vanilla` to troubleshoot with Vencord disabled.
+
 ## Discord updates
 
 The transmit panel checks Discord's Windows x64 stable release feed on startup and every six hours. **Check for updates** runs the same check immediately. When a host or module changes, choose **Install update**. The updater downloads full packages, verifies each package and file against Discord's checksums and checks the Windows host publisher. Reserve 2 GB of free space for staging.

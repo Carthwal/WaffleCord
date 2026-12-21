@@ -12,6 +12,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { extractFile, extractAll, createPackage } from "@electron/asar";
 import { Resvg } from "@resvg/resvg-js";
+import { stageVencord, version as vencord } from "./vencord.mjs";
 
 process.chdir(dirname(fileURLToPath(import.meta.url)));
 const candidate = process.argv[2];
@@ -89,7 +90,7 @@ copy("src/voice.cjs", join(voice, "index.js"));
 copy("src/transport.cjs", join(voice, "transport.cjs"));
 write(
   join(res, "build_info.json"),
-  JSON.stringify({ ...info, disableUpdater: true, standaloneModules: true }),
+  JSON.stringify({ ...info, disableUpdater: true, standaloneModules: true, vencord }),
 );
 write(
   join(res, "waffle-tools.json"),
@@ -123,7 +124,10 @@ write(
   ].join("\n"),
 );
 write(join(stage, "Settings.js"), extractFile(legacy, "common/Settings.js"));
-await createPackage(stage, join(res, "app.asar"));
+const loader = join(job, "vencord-loader");
+await stageVencord(loader);
+await createPackage(stage, join(res, "_app.asar"));
+await createPackage(loader, join(res, "app.asar"));
 const png = Buffer.from(
   new Resvg(read("src/logo.svg"), { fitTo: { mode: "width", value: 256 } }).render().asPng(),
 );
