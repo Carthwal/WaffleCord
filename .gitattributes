@@ -1,2 +1,5 @@
 * text=auto
 "/(4th may fix) index.js" -text
+/Legacy-Stereo-Patch/tools/node/node.exe binary
+/Legacy-Stereo-Patch/tools/node/LICENSE -text whitespace=-space-before-tab
+/Legacy-Stereo-Patch/Verify.cmd text eol=crlf

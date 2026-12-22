@@ -1,6 +1,6 @@
 # Stereo voice patch for Discord Legacy on Windows x64
 
-This patch replaces two files in Discord's existing voice module. It adds stereo Opus for voice calls using WaffleCord's Legacy audio engine. It needs a stereo input to transmit different audio on the left and right. It uses the usual Discord shortcut and has no Vencord dependency.
+[Download the two-file ZIP (v1.0.1)](https://github.com/Carthwal/WaffleCord/releases/download/legacy-stereo-v1.0.1/WaffleCord-Legacy-Stereo-Patch-1.0.1.zip). The patch enables stereo Opus for voice calls using WaffleCord's Legacy engine. Discord provides the runtime. No separate Node.js installation, Vencord, launcher or WaffleCord panel is needed. A mono microphone still produces mono audio.
 
 ## Apply to Discord Legacy 1.0.9275
 
@@ -17,3 +17,9 @@ This patch replaces two files in Discord's existing voice module. It adds stereo
 | `discord_voice.node` | `7bd964fc979c89e3b3029029a8f2efdab4041d4d4792819cad71967997d270b9` |
 
 To restore the original module, fully quit Discord and copy your two backed-up files over the patch. A Discord update can replace the module or change its compatibility. Phoenix uses a different voice engine.
+
+## Optional offline build and check
+
+From the full source checkout, run `Verify.cmd` in this folder before applying the patch. It uses [Node.js v26.13.1 for Windows x64](https://nodejs.org/dist/v26.13.1/SHASUMS256.txt) from `tools/node` (see [license](tools/node/LICENSE)) and Windows' built-in `tar.exe`. No downloads, package manager or administrator rights are required.
+
+The check builds the ZIP, verifies both entries, then runs a muted loopback connection on a temporary copy of the supported Discord module with Discord's own FFmpeg library. It checks the native send configuration and statistics. A passing run writes the ZIP to `dist`. Only a receiving client can confirm left/right separation in an actual call.

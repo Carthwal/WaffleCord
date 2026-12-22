@@ -13,7 +13,7 @@ Later launches open the prepared edition directly. Discord features require inte
 
 The bundled Legacy release includes [Vencord DevBuild 6955774 source](https://github.com/Vendicated/Vencord/tree/6955774) under the [GNU General Public License](https://github.com/Vendicated/Vencord/blob/6955774/LICENSE).
 
-If you already use Discord Legacy 1.0.9275 on Windows x64, you can add stereo to its existing voice module with the two-file patch. [Download the Legacy stereo-only patch](https://github.com/Carthwal/WaffleCord/releases/tag/legacy-stereo-v1.0.0)
+**Already using Discord Legacy 1.0.9275 on Windows x64?** [Download the two-file stereo patch](https://github.com/Carthwal/WaffleCord/releases/download/legacy-stereo-v1.0.1/WaffleCord-Legacy-Stereo-Patch-1.0.1.zip) and follow the [backup and installation steps](Legacy-Stereo-Patch/README.md). It uses your existing Discord shortcut and needs no separate Node.js installation, Vencord or WaffleCord panel.
 
 ## Manual Phoenix setup
 

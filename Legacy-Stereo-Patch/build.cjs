@@ -23,10 +23,14 @@ const addon = verifiedInput(
   "(512) discord_voice.node",
   "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
 );
-const stereo = fs.readFileSync(path.join(__dirname, "stereo.cjs"));
+const stereo = fs.readFileSync(path.join(__dirname, "stereo.cjs"), "utf8").replaceAll("\r\n", "\n");
+// The pinned addon only exports filtered stats and lacks the optional RTC marker.
+// Apply the compatibility changes to every connection, including the stream alias.
+const compatible = wrapper.toString("utf8")
+  .replace("instance.getStats(callback)", "instance.getFilteredStats(0xffff, callback)")
+  .replace("instance.setRtcLogMarker(marker)", "instance.setRtcLogMarker?.(marker)");
 fs.mkdirSync(output);
 const files = path.join(output, "discord_voice");
 fs.mkdirSync(files);
-fs.writeFileSync(path.join(files, "index.js"), Buffer.concat([wrapper, Buffer.from("\n"), stereo]));
+fs.writeFileSync(path.join(files, "index.js"), compatible + "\n" + stereo);
 fs.writeFileSync(path.join(files, "discord_voice.node"), addon);
-fs.copyFileSync(path.join(__dirname, "README.md"), path.join(output, "README.md"));
