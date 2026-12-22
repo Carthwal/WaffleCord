@@ -13,6 +13,8 @@ Later launches open the prepared edition directly. Discord features require inte
 
 The bundled Legacy release includes [Vencord DevBuild 6955774 source](https://github.com/Vendicated/Vencord/tree/6955774) under the [GNU General Public License](https://github.com/Vendicated/Vencord/blob/6955774/LICENSE).
 
+If you already use Discord Legacy 1.0.9275 on Windows x64, you can add stereo to its existing voice module with the two-file patch. [Download the Legacy stereo-only patch](https://github.com/Carthwal/WaffleCord/releases/tag/legacy-stereo-v1.0.0)
+
 ## Manual Phoenix setup
 
 1. Install Node.js and pnpm. If Discord Phoenix 2.0.101989 is already installed, manual setup can use that copy.
