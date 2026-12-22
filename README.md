@@ -41,11 +41,3 @@ The bundled Legacy release includes [Vencord DevBuild 6955774 source](https://gi
 The ZIP includes both manual setup paths. Phoenix downloads its pinned runtime if the matching Discord build is absent. Legacy obtains its Windows runtime from Discord's stable release feed. Each edition creates its own profile locally.
 
 See the [Phoenix guide](WaffleCord-Phoenix/README.md) and [Legacy guide](WaffleCord-Native/README.md) for compatibility and testing details.
-
-## VirusTotal
-
-Look up existing reports by SHA-256. A report is available when VirusTotal has already analyzed that exact file.
-
-- [v1.0.0 Windows release launcher](https://www.virustotal.com/gui/file/cded1f822f5bed0750d1acc19e9b3aae0006ae380665a8759e2d7eb7cf95633a/detection)
-- [Legacy v1.3.2 Windows EXE](https://www.virustotal.com/gui/file/c74b3fe4cc37926f2b76349ef618112a909a1ca8a23843ebde0b80ca052d76f8/detection)
-- [Legacy voice module](https://www.virustotal.com/gui/file/e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3/detection)
